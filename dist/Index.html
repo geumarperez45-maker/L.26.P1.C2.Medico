@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medico</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #eef2f3; display: flex; justify-content: center; padding: 20px; }
+        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 500px; }
+        h2, h3 { color: #2c3e50; text-align: center; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #34495e; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background-color: #3498db; color: white; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; transition: background 0.3s; margin-top: 10px; }
+        button:hover { background-color: #2980b9; }
+        .stats { margin-top: 25px; padding-top: 20px; border-top: 2px solid #f1f1f1; }
+        .stat-item { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; }
+        .val { font-weight: bold; color: #27ae60; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Registro de Pacientes</h2>
+    
+    <div class="form-group">
+        <label for="txtNombre">Nombre:</label>
+        <input type="text" id="txtNombre" placeholder="Ej: Alejandro">
+    </div>
+
+    <div class="campo">
+        <label>Apellido:</label>
+        <input type="text" id="txtApellido" placeholder="Ej: Gomez">
+    </div>
+
+    <div class="campo">
+        <label>Cedula:</label>
+        <input type="text" id="txtCedula" placeholder="Ej: 111">
+    </div>
+    
+    <div class="form-group">
+        <label for="txtSexo">Sexo:</label>
+        <select id="txtSexo">
+            <option value="M">Masculino (M)</option>
+            <option value="F">Femenino (F)</option>
+        </select>
+    </div>
+    
+    <div class="form-group">
+        <label for="txtFecha">Fecha de Nacimiento:</label>
+        <input type="text" id="txtFecha" placeholder="aaaa/mm/dd (Ej: 1998/11/22)">
+    </div>
+    
+    <div class="form-group">
+        <label for="selTipo">Tipo de Atención:</label>
+        <select id="selTipo">
+            <option value="1">Procedimiento ($30)</option>
+            <option value="2">Consulta ($10)</option>
+            <option value="3">Control ($0)</option>
+        </select>
+    </div>
+
+    <button id="btnProcesar">Procesar Paciente</button>
+
+    <div class="stats">
+        <h3>Reportes de Gestión</h3>
+        <div class="stat-item">
+            <span>Total Pacientes:</span>
+            <span class="val" id="resTotal">0</span>
+        </div>
+        <div class="stat-item">
+            <span>Porcentaje Procedimientos:</span>
+            <span class="val" id="resPorcAtencion">0.00%</span>
+        </div>
+        <div class="stat-item">
+            <span>Porcentaje Descuento Mujeres:</span>
+            <span class="val" id="resPorcDesc">0.00%</span>
+        </div>
+    </div>
+    <div class="watermark">Hecho por Alejandro Gonzalez</div>
+</div>
+
+<script src="./Principal.js" type="module"></script>
+</body>
+</html>

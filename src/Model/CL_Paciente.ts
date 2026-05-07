@@ -1,0 +1,29 @@
+import CL_Persona from "./CL_Persona.js";
+export default class CL_Paciente extends CL_Persona{
+    private _tipo:number;
+    constructor(nombre:string,apellido:string,cedula:string,sexo:string,fechan:string,tipo:number){
+        super(nombre,apellido,cedula,sexo,fechan)
+        this._tipo=tipo;
+    }
+    set tipo(tipo:number){this._tipo=tipo;}
+    get tipo(){return this._tipo;}
+
+    calcularedad():number{
+        const anon=parseInt(this._fechan.split('/')[0]);
+        const anoA=2026;
+        return anoA-anon;
+    }
+
+    get costo():number{const precios: {[key:number]:number}={1: 30,2:10,3:0}
+    return precios[this._tipo]?? 0;};
+
+    montopagar():number{
+        let monto=this.costo;
+        const edad=this.calcularedad();
+
+        if(this._sexo.toUpperCase() === 'F' && edad>=25 && edad<=50){
+            monto *=0.60;
+        }
+        return monto;
+    }
+}
